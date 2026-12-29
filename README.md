@@ -1,96 +1,111 @@
-Semantic Search using Gemini & Pinecone
+Semantic Search with Gemini & Pinecone
 
 Project Overview
 
-This project demonstrates the implementation of semantic search using Google's Gemini Embedding API and Pinecone Vector Database.
+This project demonstrates a practical implementation of semantic search using Google's Gemini Embedding API and Pinecone Vector Database.
 
-It converts natural language sentences into numerical vector embeddings, applies vector normalization, and retrieves semantically relevant results using similarity-based search.
+It converts text sentences into 768-dimensional vector embeddings, applies L2 normalization, and retrieves semantically similar results through similarity-based search.
 
-The project also explores local similarity search using NumPy and vector retrieval through Pinecone.
+The project explores two approaches to semantic retrieval:
+
+- Local Search: Similarity calculations using NumPy.
+- Vector Database Search: Storing and retrieving embeddings using Pinecone.
+
+This project demonstrates the core workflow of generating, processing, storing, and retrieving text embeddings.
 
 Tech Stack
 
-- Language: Python
-- Environment: Google Colab
-- Embedding Model: Google "gemini-embedding-001"
-- Vector Database: Pinecone
-- Libraries: Pandas, NumPy, Google GenAI SDK, Pinecone SDK
+Category| Technology
+Programming Language| Python
+Development Environment| Google Colab
+Embedding Model| Gemini "gemini-embedding-001"
+Vector Database| Pinecone
+Data Processing| Pandas
+Numerical Computing| NumPy
+AI Integration| Google GenAI SDK
+Database Integration| Pinecone SDK
 
 Key Features
 
-- Sentence dataset loading and preprocessing.
-- Text embedding generation using Gemini.
-- Generation of 768-dimensional vectors.
-- L2 vector normalization.
-- Local semantic similarity search using NumPy.
-- Pinecone vector index creation and configuration.
-- Vector storage using upsert operations.
-- Top-K similarity-based retrieval.
+- Loading and preprocessing sentence data from a CSV dataset.
+- Generating text embeddings using Google's Gemini API.
+- Creating 768-dimensional embedding vectors.
+- Applying L2 normalization to embedding vectors.
+- Performing local semantic similarity search using NumPy.
+- Configuring a Pinecone vector index.
+- Uploading vectors through Pinecone upsert operations.
+- Retrieving semantically relevant results using Top-K search.
+- Accessing matching metadata and similarity scores.
 
-Workflow
+Project Workflow
 
-1. Load sentence data from a CSV dataset.
-2. Generate embeddings using the Gemini API.
-3. Normalize embedding vectors using NumPy.
-4. Perform local semantic similarity search.
-5. Connect to Pinecone and configure a vector index.
-6. Upload sentence embeddings with unique IDs and metadata.
-7. Retrieve relevant sentences through semantic search.
+1. Dataset Loading: Load sentence data from a CSV file.
+2. Embedding Generation: Convert text sentences into numerical vectors using Gemini.
+3. Vector Normalization: Apply L2 normalization using NumPy.
+4. Local Search: Calculate similarity and retrieve relevant sentences locally.
+5. Pinecone Configuration: Connect to Pinecone and configure the vector index.
+6. Vector Upsert: Store embeddings with unique IDs and metadata.
+7. Semantic Retrieval: Perform Top-K similarity search to retrieve relevant results.
 
 Model & Database Configuration
 
 Parameter| Value
-Embedding Model| gemini-embedding-001
+Embedding Model| "gemini-embedding-001"
 Embedding Dimension| 768
-Task Type| SEMANTIC_SIMILARITY
+Task Type| "SEMANTIC_SIMILARITY"
 Normalization| L2
 Vector Database| Pinecone
 Similarity Metric| Cosine
-Cloud Region| AWS us-east-1
+Cloud Region| AWS "us-east-1"
 
 Project Results
 
-- Successfully generated 768-dimensional sentence embeddings.
-- Implemented local similarity-based retrieval.
+- Generated 768-dimensional sentence embeddings using Gemini.
+- Implemented local similarity-based retrieval using NumPy.
 - Successfully uploaded 9 vectors to Pinecone.
-- Retrieved relevant sentences using Top-K semantic search.
-- Retrieved matching metadata and similarity scores.
+- Performed Top-K semantic retrieval.
+- Retrieved relevant sentence metadata and similarity scores.
 
 Getting Started
 
-1. Clone the repository
+1. Clone the Repository
 
 git clone https://github.com/Sundas-hafeez/vector-database-assignment.git
+cd vector-database-assignment
 
-2. Open the notebook
+2. Open the Notebook
 
 Open "vector_databases_practice.ipynb" in Google Colab.
 
-3. Install dependencies
+3. Install Dependencies
+
+Run the following command in a notebook cell:
 
 !pip install -q google-genai pandas numpy pinecone
 
-4. Configure API keys
+4. Configure API Keys
 
-Add these credentials to Google Colab Secrets:
+Add the following credentials to Google Colab Secrets:
 
 - "GEMINI_API_KEY"
 - "PINECONE_API_KEY"
 
-5. Run the notebook
+Keep API credentials private and never commit them to GitHub.
 
-Execute the notebook cells to generate embeddings, configure Pinecone, upload vectors, and perform semantic search.
+5. Run the Notebook
+
+Execute the notebook cells in sequence to load the dataset, generate embeddings, perform local similarity search, configure Pinecone, upload vectors, and retrieve relevant results.
 
 Security
 
-API credentials are managed through Google Colab Secrets. Never expose API keys in public repositories.
+API credentials are managed through Google Colab Secrets. Sensitive keys should never be exposed in source code or public repositories.
 
 Future Improvements
 
-- Build an interactive semantic search interface.
-- Expand the dataset.
+- Develop an interactive semantic search interface.
+- Expand the dataset for broader retrieval.
 - Integrate semantic retrieval into a complete RAG application.
-- Explore advanced vector search techniques.
+- Explore advanced vector search and retrieval techniques.
 
 Author
 
@@ -98,7 +113,7 @@ Sundas Hafeez
 
 Aspiring AI Engineer | Generative AI Enthusiast
 
-Interests: Generative AI, LLMs, RAG, Vector Databases, AI Agents.
+Areas of Interest: Generative AI, LLMs, RAG, Vector Databases, and AI Agents.
 
 "GitHub Profile" (https://github.com/Sundas-hafeez)
 
